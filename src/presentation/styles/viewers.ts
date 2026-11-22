@@ -175,4 +175,45 @@ export const viewerStyles = `
   max-width: 100%;
   cursor: zoom-in;
 }
+
+/* Labels stay out of the drawing, even when the reader pane is narrow. */
+.wikigraph {
+  padding: clamp(6px, 1.5vw, 16px);
+  border: 1px solid var(--rr-border);
+  border-radius: var(--radius-xl);
+}
+.wikigraph-network {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 26% minmax(0, 1fr);
+  align-items: center;
+}
+.wikigraph-edges {
+  position: absolute;
+  grid-column: 2 / 3;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--rr-muted);
+}
+.wikigraph-node {
+  display: grid;
+  min-width: 0;
+  padding: 4px 10px;
+  line-height: 1.25;
+  border: 1px solid var(--rr-border);
+  border-radius: var(--radius-md);
+  background: var(--rr-surface);
+}
+.wikigraph-node strong, .wikigraph-node small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.wikigraph-node small { color: var(--rr-muted); }
+.wikigraph-node:hover, .wikigraph-node:focus-visible {
+  border-color: var(--rr-link);
+  background: var(--rr-active-bg);
+}
+.wikigraph-node:focus-visible { outline: 2px solid var(--rr-focus); }
 `;

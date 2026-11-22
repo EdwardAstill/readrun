@@ -1,4 +1,4 @@
-import { READRUN_SEARCH_INDEX_URL, trimTrailingSlash } from "../../shared/paths.ts";
+import { READRUN_SEARCH_INDEX_URL, READRUN_WIKIGRAPH_URL, trimTrailingSlash } from "../../shared/paths.ts";
 import type { AssetIndex, AssetRef } from "../assets/model.ts";
 import type { ContentIssue } from "../project/model.ts";
 import type {
@@ -32,6 +32,8 @@ export function generateSiteRoutes(input: SiteRouteInput): SiteRoute[] {
       } satisfies TagRoute);
     }
   }
+
+  routes.push({ kind: "wikigraph", url: READRUN_WIKIGRAPH_URL });
 
   if (input.includeSearchRoute !== false) {
     routes.push({

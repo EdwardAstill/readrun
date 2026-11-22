@@ -2,17 +2,18 @@ import type React from "react";
 import type { ReactNode } from "react";
 
 import type { Navigation } from "../../domain/navigation/model.ts";
+import { READRUN_WIKIGRAPH_URL } from "../../shared/paths.ts";
 import type {
 	ResourceBrowserEntry,
 	ShellPage,
 	TocItem,
 } from "../contracts.ts";
 import { SidebarProvider } from "../components/ui/Sidebar.tsx";
-import { Button } from "../components/ui/Button.tsx";
+import { Button, buttonVariants } from "../components/ui/Button.tsx";
 import { PageNavPanel } from "./PageNavPanel.tsx";
 import { TocPanel } from "./TocPanel.tsx";
 import { ResourcePanel } from "./ResourcePanel.tsx";
-import { FolderOpen, Search, Settings, X } from "lucide-react";
+import { FolderOpen, Network, Search, Settings, X } from "lucide-react";
 
 export interface ReadrunShellProps {
 	navigation: Navigation;
@@ -33,6 +34,10 @@ export function ReadrunShell(props: ReadrunShellProps): React.JSX.Element {
 				<Button variant="ghost" size="sm" data-open-overlay="files-overlay" aria-controls="files-overlay" aria-expanded={false}>
 					<FolderOpen aria-hidden="true" />Files
 				</Button>
+				<a href={READRUN_WIKIGRAPH_URL} target="readrun-tab" rel="noopener"
+					className={buttonVariants({ variant: "ghost", size: "sm" })} aria-label="Open wikigraph in a new tab">
+					<Network aria-hidden="true" />Graph
+				</a>
 				<div className="ml-auto flex items-center gap-2">
 					{props.searchEnabled ? <Button variant="ghost" size="sm" data-open-overlay="command-palette-overlay">
 						<Search aria-hidden="true" />Search

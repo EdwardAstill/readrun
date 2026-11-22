@@ -42,6 +42,17 @@ test("ordinary, Ctrl and Cmd local links use the workspace callback and preserve
 	expect(opened).toEqual(["/docs/chapter#example", "/docs/chapter#example", "/docs/chapter#example"]);
 });
 
+test("a readrun-tab link opens in the workspace or falls back to its browser target", () => {
+	const opened: string[] = [];
+	const target = { target: "readrun-tab" };
+	navigation = createShellNavigation({ onNavigate: async (url) => { opened.push(url); return true; } });
+	expect(click("/_readrun/graph/", {}, target)).toBe(true);
+	expect(opened).toEqual(["/_readrun/graph/"]);
+	navigation.teardown();
+	navigation = createShellNavigation();
+	expect(click("/_readrun/graph/", {}, target)).toBe(false);
+});
+
 test("non-document links and other browser gestures are not intercepted", () => {
 	const opened: string[] = [];
 	navigation = createShellNavigation({ onNavigate: async (url) => { opened.push(url); return true; } });

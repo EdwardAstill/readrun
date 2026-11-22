@@ -6,6 +6,7 @@ export const READRUN_IGNORE_PATH = ".readrun/ignore";
 export const READRUN_ENTRY_PATH = ".readrun/entry.txt";
 export const READRUN_NAVIGATION_PATH = ".readrun/navigation.yaml";
 export const READRUN_SEARCH_INDEX_URL = "/_readrun/search-index.json";
+export const READRUN_WIKIGRAPH_URL = "/_readrun/graph/";
 export const READRUN_ASSET_BASE_URL = "/_readrun/assets";
 
 export function normalisePathSlashes(value: string): string {

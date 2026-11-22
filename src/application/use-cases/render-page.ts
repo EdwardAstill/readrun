@@ -5,8 +5,10 @@ import type { SiteRoute, TagRoute } from "../../domain/routes/model.ts";
 import { escapeHtml } from "../../shared/html.ts";
 import { encodeUrlPath, READRUN_ASSETS_DIR, relPathSegments } from "../../shared/paths.ts";
 import { renderMarkdown } from "../../presentation/markdown/renderMarkdown.ts";
+import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { PdfViewer } from "../../presentation/viewers/PdfViewer.tsx";
+import { WikigraphView } from "../../presentation/viewers/WikigraphView.tsx";
 import { renderDocument } from "../../presentation/shell/renderDocument.tsx";
 import { presentationStyles } from "../../presentation/styles/index.ts";
 import type { ResourceBrowserEntry } from "../../presentation/contracts.ts";
@@ -16,6 +18,7 @@ import {
 	type ReadrunRuntimeConfig,
 } from "../../shared/runtime-config.ts";
 import type { ContentProjectSnapshot } from "../read-models/project-snapshot.ts";
+import { buildWikigraph } from "./build-wikigraph.ts";
 
 export interface RenderPageInput {
 	snapshot: ContentProjectSnapshot;
@@ -65,6 +68,19 @@ export async function renderPage(
 	}
 
 	switch (route.kind) {
+		case "wikigraph":
+			return htmlResponse(
+				200,
+				"Wikigraph",
+				renderShellDocument({
+					snapshot,
+					title: "Wikigraph",
+					url: route.url,
+					contentHtml: renderToStaticMarkup(createElement(WikigraphView, { graph: buildWikigraph(snapshot) })),
+					runtimeOverrides: input.runtimeConfig,
+				}),
+				route,
+			);
 		case "search-index":
 			return {
 				route,

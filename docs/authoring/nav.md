@@ -48,6 +48,12 @@ external links, explicit browser targets, and downloads retain native behavior.
 Switching tabs preserves each document's scroll position and interactive state.
 Use Alt+Down / Alt+Up to switch, Alt+W to close, Alt+F to float, and Alt+D to dock.
 
+## Wikigraph
+
+Choose **Graph** next to **Files** to open the network in a new workspace tab without closing your note. Choosing **Graph** again selects the open graph. Without the workspace, the link opens in a new browser tab.
+
+Each node is an indexed note, including notes with no links. An arrow points from a note to one it links to through a WikiLink or an internal Markdown hyperlink. Repeated links to the same note share an arrow; broken links, external URLs and in-page jumps are omitted. Select a node to read the note.
+
 ## Project files
 
 Use these project files instead of frontmatter-driven or virtual sidebar placement:

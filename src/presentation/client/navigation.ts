@@ -216,7 +216,8 @@ function shouldHandleShellNavigation(
     if ((mouseEvent.metaKey || mouseEvent.ctrlKey) && !workspaceNavigation) return false;
   }
   const target = link.target || link.ownerDocument.querySelector("base[target]")?.getAttribute("target");
-  if (target && target !== "_self") return false;
+  // Without a workspace, the named target opens a native browser tab instead.
+  if (target && target !== "_self" && !(workspaceNavigation && target === "readrun-tab")) return false;
   if (link.hasAttribute("download") || link.dataset.resourceFile !== undefined) {
     return false;
   }
