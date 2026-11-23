@@ -17,12 +17,12 @@ export function WorkspaceDropOverlay({ edge }: WorkspaceDropOverlayProps) {
       aria-hidden="true"
       data-drop-edge={edge}
       className={cn(
-        "pointer-events-none absolute z-20 border-2 border-primary/50 bg-primary/10",
-        edge === "center" && "inset-2",
-        edge === "left" && "inset-y-2 left-2 w-[calc(50%-0.5rem)]",
-        edge === "right" && "inset-y-2 right-2 w-[calc(50%-0.5rem)]",
-        edge === "top" && "inset-x-2 top-2 h-[calc(50%-0.5rem)]",
-        edge === "bottom" && "inset-x-2 bottom-2 h-[calc(50%-0.5rem)]",
+        "pointer-events-none absolute z-20 border-2 border-primary bg-primary/10",
+        edge === "center" && "inset-1",
+        edge === "left" && "inset-y-1 left-1 w-1/2",
+        edge === "right" && "inset-y-1 right-1 w-1/2",
+        edge === "top" && "inset-x-1 top-1 h-1/2",
+        edge === "bottom" && "inset-x-1 bottom-1 h-1/2",
       )}
     />
   );

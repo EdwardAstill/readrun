@@ -110,20 +110,10 @@ export function WorkspaceResizeHandle({
         dispatch({ type: "layout/resize", splitId, ratio: 0.5 })
       }
       className={cn(
-        "group flex shrink-0 touch-none items-center justify-center rounded outline-none select-none",
-        "focus-visible:ring-ring/50 focus-visible:ring-2",
-        horizontal ? "w-1.5 cursor-ew-resize" : "h-1.5 cursor-ns-resize",
-        dragging && "bg-ring/20",
+        "z-[1] shrink-0 touch-none select-none bg-border outline-none transition-colors hover:bg-ring focus-visible:bg-ring focus-visible:ring-2 focus-visible:ring-ring",
+        horizontal ? "w-1 cursor-col-resize" : "h-1 cursor-row-resize",
+        dragging && "bg-ring",
       )}
-    >
-      {/* Visible line; expands to a wider/narrower hit area. */}
-      <span
-        className={cn(
-          "rounded-full bg-border transition-colors",
-          "group-hover:bg-ring/60 group-focus-visible:bg-ring",
-          horizontal ? "h-full w-px" : "h-px w-full",
-        )}
-      />
-    </div>
+    />
   );
 }

@@ -48,16 +48,16 @@ export const rootThemeStyles = `
   --input: var(--rr-border);
   --ring: var(--rr-focus);
   --radius: 0.625rem;
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
+  --radius-xl: calc(var(--radius) * 1.4);
   --sidebar: var(--rr-sidebar-bg);
   --sidebar-foreground: var(--rr-text);
   --sidebar-primary: var(--rr-accent);
   --sidebar-primary-foreground: var(--rr-on-accent);
   --sidebar-accent: var(--rr-active-bg);
-  --sidebar-accent-foreground: var(--rr-text);
+  --sidebar-accent-foreground: var(--accent-foreground);
   --sidebar-border: var(--rr-border);
   --sidebar-ring: var(--rr-focus);
 }

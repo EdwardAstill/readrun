@@ -90,8 +90,10 @@ open file runs its existing DOM-based presentation runtime in an independent
 document frame. Frames stay mounted outside the changing layout tree, so
 moving a tab preserves its browsing context and interactive state.
 The first frame reuses the HTML already loaded by the host, avoiding a second
-request and server render. Inter ships in the client stylesheet, so displaying
-the reader does not wait for Google Fonts.
+request and server render. The host owns the title bar, navigation rail and
+tab strips; document frames do not repeat them. Workspace controls use the
+system font. The reading typeface remains independent, with Inter bundled
+locally for the default document view.
 
 Within each document, the composition root registers application-scoped
 features once and page-scoped features through a single lifecycle. Internal

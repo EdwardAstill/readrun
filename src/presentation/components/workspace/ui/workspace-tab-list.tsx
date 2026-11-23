@@ -30,6 +30,19 @@ export function WorkspaceTabList({
   const dragContext = useWorkspaceDrag();
 
   const stack = state.stacks[stackId];
+  const strip = React.useRef<HTMLDivElement>(null);
+  const selected = React.useRef<HTMLDivElement>(null);
+  const selectedId = stack?.activeViewId;
+  React.useLayoutEffect(() => {
+    const viewport = strip.current;
+    const tab = selected.current;
+    if (!viewport || !tab || viewport.scrollWidth <= viewport.clientWidth) return;
+    // Scroll this strip only; moving focus or a scrollable ancestor would disrupt the view.
+    const bounds = viewport.getBoundingClientRect();
+    const rect = tab.getBoundingClientRect();
+    if (rect.left < bounds.left) viewport.scrollLeft += rect.left - bounds.left;
+    else if (rect.right > bounds.right) viewport.scrollLeft += rect.right - bounds.right;
+  }, [selectedId]);
   if (!stack) return null;
 
   function startDrag(event: React.DragEvent<HTMLDivElement>, viewId: string) {
@@ -48,23 +61,30 @@ export function WorkspaceTabList({
       }}
       className="min-h-0 min-w-0 flex-1 gap-0"
     >
-      <div className="shrink-0 overflow-x-auto border-b p-1">
-        <TabsList className={cn("w-max", className)} {...props}>
+      <div ref={strip} className="flex h-9 shrink-0 items-center overflow-x-auto border-b px-1 [scrollbar-width:none]">
+        <TabsList aria-label={`${stackId} pane tabs`} className={cn("w-max shrink-0", className)} {...props}>
           {stack.viewIds.map((viewId) => {
             const view = state.views[viewId];
             if (!view) return null;
             const active = stack.activeViewId === viewId;
+            const focusStack = active && state.activeStackId !== stackId
+              ? () => dispatch({ type: "view/activate", viewId })
+              : undefined;
             return (
               <div
                 key={viewId}
+                ref={active ? selected : undefined}
                 draggable
                 onDragStart={(event) => startDrag(event, viewId)}
                 onDragEnd={() => dragContext?.endDrag()}
-                className="group relative h-full shrink-0"
+                className="group relative flex h-full shrink-0 items-center"
               >
                 <TabsTrigger
                   value={viewId}
-                  className={cn("h-full max-w-48 px-2.5", view.closable !== false && "pr-7")}
+                  title={view.title}
+                  onFocus={focusStack}
+                  onClick={focusStack}
+                  className={cn("max-w-48", view.closable !== false && "pr-7")}
                 >
                   <span className="truncate">{view.title}</span>
                 </TabsTrigger>

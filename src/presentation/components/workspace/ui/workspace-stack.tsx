@@ -80,8 +80,8 @@ export function WorkspaceStack({
     <div
       className={cn(
         "relative flex min-h-0 min-w-0 flex-col overflow-hidden rounded-md border bg-background",
-        state.activeStackId === stackId && "ring-1 ring-ring/40",
         className,
+        paneBorder(state, stackId),
       )}
       data-stack-id={stackId}
       onDragOver={onDragOver}
@@ -97,6 +97,13 @@ export function WorkspaceStack({
   );
 }
 
+// Reserve the same pixel in every pane so the sibling document frames cannot cover the focus cue.
+function paneBorder(state: WorkspaceState, stackId: string) {
+  for (const id in state.stacks) {
+    if (id !== stackId) return state.activeStackId === stackId ? "border border-ring/40" : "border border-transparent";
+  }
+}
+
 /** Subscribes to the store so the shell above doesn't re-render on changes. */
 function StackBody({ stackId }: { stackId: string }) {
   const state = useWorkspaceState();
@@ -110,7 +117,7 @@ function StackBody({ stackId }: { stackId: string }) {
   return (
     <WorkspaceTabList stackId={stackId}>
       {activeView ? (
-        <TabsContent value={activeView.id} className="flex min-h-0 flex-col">
+        <TabsContent value={activeView.id} className="mt-0 flex min-h-0 flex-1 flex-col">
           <StackContent view={activeView} />
         </TabsContent>
       ) : (

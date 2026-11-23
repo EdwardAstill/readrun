@@ -369,7 +369,7 @@ function DocumentFrame({ view, active, initialDocument }: WorkspaceViewProps & {
 		};
 	}, [store, view.id]);
 	return (
-		<div data-document-frame-host={view.id} className="absolute overflow-hidden rounded-b-md bg-background" hidden>
+		<div data-document-frame-host={view.id} className="absolute overflow-hidden bg-background" hidden>
 			<iframe ref={frame} data-workspace-view={view.id} data-workspace-active={active || undefined} src={initialDocument ? undefined : initialUrl.current} title={view.title} className="h-full w-full border-0"
 				onLoad={() => setFailed(!frame.current?.contentDocument?.querySelector("#main-content"))} />
 			{failed && <div role="alert" className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-background p-4 text-sm">

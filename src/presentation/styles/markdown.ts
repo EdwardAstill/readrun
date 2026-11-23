@@ -1,6 +1,7 @@
 export const markdownStyles = `
 /* --- Markdown typography --- */
 .readrun-main {
+  font-family: var(--font-body);
   min-width: 0;
   width: 100%;
   max-width: 880px;
@@ -26,15 +27,14 @@ export const markdownStyles = `
   margin-bottom: 16px;
 }
 
-.readrun-main a { color: var(--rr-accent); text-decoration: none; }
-.readrun-main a:hover { text-decoration: underline; }
+.readrun-main a { color: var(--rr-link); text-decoration: underline; }
 
 .readrun-main img { max-width: 100%; cursor: zoom-in; }
 .readrun-main hr { border: none; border-top: 1px solid var(--rr-border); margin: 24px 0; }
 
 /* --- Inline code --- */
 .readrun-main code {
-  background: var(--rr-surface);
+  background: var(--rr-code-bg);
   padding: 0.2em 0.4em;
   font-size: 85%;
   font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
@@ -43,7 +43,7 @@ export const markdownStyles = `
 
 /* --- Pre / code blocks --- */
 .readrun-main pre {
-  background: var(--rr-surface);
+  background: var(--rr-code-bg);
   padding: 16px;
   overflow-x: auto;
   margin-bottom: 16px;

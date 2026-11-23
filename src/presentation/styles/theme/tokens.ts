@@ -15,7 +15,7 @@ export const colorTokens = {
 
 export const fontTokens = {
 	body: '"Inter Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif',
-	mono: 'ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace',
+	mono: "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
 } as const;
 
 export const spacingTokens = {

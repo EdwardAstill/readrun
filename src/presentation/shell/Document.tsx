@@ -1,10 +1,14 @@
 import type React from "react";
 
 import type { DocumentProps } from "../contracts.ts";
-import { themeNames } from "../styles/tokens.ts";
+import { themeCatalog, themeNames } from "../styles/tokens.ts";
 import { MainContent } from "./MainContent.tsx";
 import { PageMeta } from "./PageMeta.tsx";
 import { ReadrunShell } from "./ReadrunShell.tsx";
+
+const darkThemes = themeNames.filter(
+	(name) => themeCatalog[name].colors.colorScheme === "dark",
+);
 
 export function Document(props: DocumentProps): React.JSX.Element {
 	const { shell, runtime, bodyClassName, head, inlineCss, pageData, basePath } =
@@ -39,7 +43,10 @@ export function Document(props: DocumentProps): React.JSX.Element {
 					dangerouslySetInnerHTML={{
 						__html: `try {
 							const theme = JSON.parse(localStorage.getItem("readrun:settings") || "{}").theme;
-							if (${JSON.stringify(themeNames)}.includes(theme)) document.documentElement.dataset.theme = theme;
+							if (${JSON.stringify(themeNames)}.includes(theme)) {
+								document.documentElement.dataset.theme = theme;
+								document.documentElement.classList.toggle("dark", ${JSON.stringify(darkThemes)}.includes(theme));
+							}
 						} catch {}`,
 					}}
 				/>

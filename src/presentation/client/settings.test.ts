@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, test } from "bun:test";
+import { afterEach, describe, expect, mock, test } from "bun:test";
 
 import {
 	applySettings,
@@ -62,7 +62,8 @@ describe("settings state", () => {
 	});
 
 	test("settings received from another document update controls without persisting again", () => {
-		const doc = createDocumentStub();
+		const toggle = mock((_className: string, enabled: boolean) => enabled);
+		const doc = createDocumentStub(toggle);
 		let writes = 0;
 		Object.assign(globalThis, {
 			window: {
@@ -79,7 +80,11 @@ describe("settings state", () => {
 			expect(displayed.theme).toBe("nord");
 			expect(displayed.fontSize).toBe(20);
 			expect(doc.documentElement!.dataset.theme).toBe("nord");
+			expect(toggle).toHaveBeenLastCalledWith("dark", true);
 			expect(doc.body!.style.fontSize).toBe("20px");
+			applySettings({ ...DEFAULT_SETTINGS, theme: "solarized" });
+			expect(doc.documentElement!.dataset.theme).toBe("solarized");
+			expect(toggle).toHaveBeenLastCalledWith("dark", false);
 			expect(writes).toBe(0);
 		} finally {
 			unsubscribe();
@@ -87,13 +92,14 @@ describe("settings state", () => {
 	});
 });
 
-function createDocumentStub(): Partial<Document> {
+function createDocumentStub(toggle = (_className: string, enabled: boolean) => enabled): Partial<Document> {
 	return {
 		body: {
 			style: { fontSize: "" },
 			dataset: {},
 		} as unknown as HTMLBodyElement,
 		documentElement: {
+			classList: { toggle },
 			style: { setProperty: () => {} },
 			dataset: {},
 		} as unknown as HTMLElement,

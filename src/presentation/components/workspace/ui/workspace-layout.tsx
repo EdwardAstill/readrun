@@ -22,7 +22,7 @@ export function WorkspaceLayout({
   ...props
 }: WorkspaceLayoutProps) {
   return (
-    <div className={cn("h-full w-full", className)} {...props}>
+    <div className={cn("size-full min-h-0 min-w-0 overflow-hidden bg-background text-foreground", className)} {...props}>
       <LayoutNodeView node={node} />
     </div>
   );
@@ -30,7 +30,7 @@ export function WorkspaceLayout({
 
 function LayoutNodeView({ node }: { node: LayoutNode }) {
   if (node.type === "stack") {
-    return <WorkspaceStack stackId={node.stackId} className="h-full w-full" />;
+    return <WorkspaceStack stackId={node.stackId} className="size-full rounded-none border-0" />;
   }
 
   const horizontal = node.direction === "horizontal";
@@ -38,11 +38,11 @@ function LayoutNodeView({ node }: { node: LayoutNode }) {
   return (
     <div
       className={cn(
-        "flex h-full w-full min-h-0 min-w-0",
+        "flex size-full min-h-0 min-w-0 overflow-hidden",
         horizontal ? "flex-row" : "flex-col",
       )}
     >
-      <div style={{ flexGrow: node.ratio }} className="min-h-0 min-w-0 basis-0">
+      <div style={{ flexGrow: node.ratio }} className="min-h-0 min-w-0 basis-0 overflow-hidden">
         <LayoutNodeView node={node.first} />
       </div>
       <WorkspaceResizeHandle
@@ -52,7 +52,7 @@ function LayoutNodeView({ node }: { node: LayoutNode }) {
       />
       <div
         style={{ flexGrow: 1 - node.ratio }}
-        className="min-h-0 min-w-0 basis-0"
+        className="min-h-0 min-w-0 basis-0 overflow-hidden"
       >
         <LayoutNodeView node={node.second} />
       </div>

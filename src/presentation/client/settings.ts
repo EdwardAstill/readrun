@@ -1,5 +1,6 @@
 // Settings state, persistence, and DOM application.
 import {
+	themeCatalog,
 	themeLabels,
 	themeNames,
 	type ThemeName,
@@ -142,6 +143,10 @@ export function applySettings(s: Settings): void {
 	} else {
 		document.documentElement.dataset.theme = s.theme;
 	}
+	document.documentElement.classList.toggle(
+		"dark",
+		themeCatalog[s.theme].colors.colorScheme === "dark",
+	);
 
 	// Focus mode
 	if (s.focusMode) {

@@ -5,7 +5,7 @@ Readrun has two navigation modes:
 - **Tree mode** uses the filesystem by default, or `.readrun/navigation.yaml` when you want an authored sidebar.
 - **Wiki mode** uses `.readrun/entry.txt` only to choose the first page shown at `/`; the sidebar remains a plain all-pages wiki list.
 
-Open **Files** in the reader toolbar to show the left-side workspace drawer.
+Choose **Files** (the folder icon at the top of the left rail) to open the workspace drawer.
 It uses a server-rendered adaptation of [edcn Tree](https://github.com/EdwardAstill/edcn/tree/main/registry/tree),
 with the current document marked and its folders expanded. The drawer works in
 both the desktop app and browser; **b** opens the native file picker on desktop,
