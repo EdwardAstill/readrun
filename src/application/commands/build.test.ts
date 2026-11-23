@@ -75,6 +75,7 @@ test("GitHub project builds prefix root-relative site URLs", async () => {
     path.join(project.root, "index.md"),
     '# Hello\n\n[Other page](/other)\n\n<div data-model-src="/model.stl"></div>\n',
   );
+  await Bun.write(path.join(project.root, "other.md"), "# Other");
 
   await buildStaticProject({
     contentDir: project.root,
@@ -88,6 +89,14 @@ test("GitHub project builds prefix root-relative site URLs", async () => {
   expect(html).toContain('src="/readrun/_readrun/client.js"');
   expect(html).toContain('href="/readrun/other"');
   expect(html).toContain('data-model-src="/readrun/model.stl"');
+  expect(html).toContain('href="/readrun/_readrun/graph/"');
+
+  const graph = await Bun.file(path.join(project.out, "_readrun", "graph", "index.html")).text();
+  const nodeUrls: string[] = [];
+  new HTMLRewriter().on("#main-content a[href]", {
+    element(link) { nodeUrls.push(link.getAttribute("href")!); },
+  }).transform(graph);
+  expect(nodeUrls.sort()).toEqual(["/readrun/", "/readrun/other"]);
 
   const searchIndex = await Bun.file(
     path.join(project.out, "_readrun", "search-index.json"),

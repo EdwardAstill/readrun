@@ -2,17 +2,18 @@ import type React from "react";
 import type { ReactNode } from "react";
 
 import type { Navigation } from "../../domain/navigation/model.ts";
+import { READRUN_WIKIGRAPH_URL } from "../../shared/paths.ts";
 import type {
 	ResourceBrowserEntry,
 	ShellPage,
 	TocItem,
 } from "../contracts.ts";
 import { SidebarProvider } from "../components/ui/Sidebar.tsx";
-import { Button } from "../components/ui/Button.tsx";
+import { Button, buttonVariants } from "../components/ui/Button.tsx";
 import { PageNavPanel } from "./PageNavPanel.tsx";
 import { TocPanel } from "./TocPanel.tsx";
 import { ResourcePanel } from "./ResourcePanel.tsx";
-import { BookOpen, FolderOpen, Search, Settings, X } from "lucide-react";
+import { BookOpen, FolderOpen, Network, Search, Settings, X } from "lucide-react";
 
 export interface ReadrunShellProps {
 	navigation: Navigation;
@@ -41,6 +42,10 @@ export function ReadrunShell(props: ReadrunShellProps): React.JSX.Element {
 					<Button variant="ghost" size="icon" data-open-overlay="files-overlay" aria-controls="files-overlay" aria-expanded={false} aria-label="Files" title="Files">
 						<FolderOpen aria-hidden="true" />
 					</Button>
+					<a href={READRUN_WIKIGRAPH_URL} target="readrun-tab" rel="noopener"
+						className={buttonVariants({ variant: "ghost", size: "icon" })} aria-label="Open wikigraph in a new tab" title="Graph">
+						<Network aria-hidden="true" />
+					</a>
 					{props.settingsEnabled ? <Button variant="ghost" size="icon" className="mt-auto" data-open-overlay="settings-overlay" aria-label="Settings" title="Settings">
 						<Settings aria-hidden="true" />
 					</Button> : null}

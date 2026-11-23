@@ -40,6 +40,11 @@ export interface SearchRoute {
   url: string;
 }
 
+export interface WikigraphRoute {
+  kind: "wikigraph";
+  url: string;
+}
+
 export interface AssetRoute {
   kind: "asset";
   url: string;
@@ -57,5 +62,6 @@ export type SiteRoute =
   | PageRoute
   | TagRoute
   | SearchRoute
+  | WikigraphRoute
   | AssetRoute
   | SystemRoute;

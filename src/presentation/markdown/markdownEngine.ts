@@ -310,7 +310,8 @@ function uniqueHeadingId(id: string, used: Set<string>): string {
 	return unique;
 }
 
-function decodeRenderedText(value: string): string {
+export function decodeRenderedText(value: string): string {
+	if (!value.includes("&")) return value;
 	let encoded = "";
 	let cursor = 0;
 	for (const match of value.matchAll(/&(?:#x[\da-f]+|#\d+|[a-z][a-z\d]+);/gi)) {
