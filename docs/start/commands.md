@@ -1,7 +1,7 @@
 # Commands reference
 
 ```text
-rr serve|docs|docs-wiki|web|init|validate|build|deploy|auth rotate|widgets-build|new|today|clean|doctor
+rr serve|docs|docs-wiki|web|init|validate|build|deploy|auth rotate|widgets-build|new|today|clean|doctor|update
 ```
 
 ## Server options
@@ -14,6 +14,19 @@ These options apply to `rr serve`, `rr docs`, `rr docs-wiki`, and `rr web`.
 --no-open      Run only the HTTP server; do not open a window
 --cwd=<path>   Working directory for relative paths and the native file picker
 ```
+
+---
+
+## `rr update`
+
+For a ReadRun install made with `bun install -g github:EdwardAstill/readrun`.
+Requires Git on `PATH`. Selects the highest `vMAJOR.MINOR.PATCH` tag whose commit
+is reachable from the upstream default branch and tells Bun to install that exact
+commit. Untagged branch tips, prereleases, and unmerged tags are not installed.
+If no stable release tag exists, nothing is installed.
+
+Close ReadRun windows before updating. For a checkout or an install managed by a
+different installer, update it the same way you installed it.
 
 ---
 

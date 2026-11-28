@@ -12,6 +12,10 @@ With [Bun](https://bun.sh/) installed:
 bun install -g github:EdwardAstill/readrun
 ```
 
+Run `rr update` to update this Bun global install to the latest stable tag on
+GitHub's default branch. Updating requires Git and replaces the CLI and desktop
+code together. Close open ReadRun windows before updating.
+
 From a checkout of this repository instead:
 
 ```sh

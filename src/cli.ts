@@ -14,6 +14,7 @@ import { newCommand } from "./application/commands/new.ts";
 import { serveCommand, serveArgs, runServeCommand } from "./application/commands/serve.ts";
 import { resolveWikilinkCommand } from "./application/commands/resolve-wikilink.ts";
 import { todayCommand } from "./application/commands/today.ts";
+import { updateCommand } from "./application/commands/update.ts";
 import { validateCommand } from "./application/commands/validate.ts";
 import { deployCommand } from "./application/commands/deploy.ts";
 import { webCommand } from "./application/commands/web.ts";
@@ -36,6 +37,7 @@ const KNOWN_TOP_LEVEL_COMMANDS = new Set([
 	"today",
 	"clean",
 	"doctor",
+	"update",
 	"auth",
 	"widgets-build",
 	"web",
@@ -97,6 +99,7 @@ const main = defineCommand({
 		today: todayCommand,
 		clean: cleanCommand,
 		doctor: doctorCommand,
+		update: updateCommand,
 		auth: authCommand,
 		"widgets-build": widgetsBuildCommand,
 		web: webCommand,
